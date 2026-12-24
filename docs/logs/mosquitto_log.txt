@@ -1,0 +1,14 @@
+1798143156: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1798143183: New connection from 10.61.30.37:50631 on port 8883.
+1798143183: New client connected from 10.61.30.37:50631 as esp32-parking (p2, c1, k10, u'esp32').
+1798144197: New connection from 10.61.30.37:65390 on port 8883.
+1798144197: Client esp32-parking already connected, closing old connection.
+1798144197: New client connected from 10.61.30.37:65390 as esp32-parking (p2, c1, k10, u'esp32').
+1798144213: Client esp32-parking has exceeded timeout, disconnecting.
+1798144213: New connection from 10.61.30.37:51412 on port 8883.
+1798144213: New client connected from 10.61.30.37:51412 as esp32-parking (p2, c1, k10, u'esp32').
+1798144231: New connection from 10.61.30.37:65018 on port 8883.
+1798144231: Client esp32-parking already connected, closing old connection.
+1798144231: New client connected from 10.61.30.37:65018 as esp32-parking (p2, c1, k10, u'esp32').
+1798144957: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
+1798146758: Saving in-memory database to /var/lib/mosquitto//mosquitto.db.
