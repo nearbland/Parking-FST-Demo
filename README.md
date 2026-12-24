@@ -85,7 +85,7 @@ Le bot Telegram et le tableau de bord Node-RED permettent de superviser et pilot
 ├── mosquitto/
 │   ├── mosquitto.conf          # Configuration principale Mosquitto
 │   ├── parking.conf            # Configuration TLS (port 8883), auth et ACL
-│   └── aclfile                 # Règles ACL moindres privilèges
+│   └── acl                 # Règles ACL moindres privilèges
 ├── database/
 │   └── schema.sql              # Schéma SQLite (historique et file tampon ts_queue)
 ├── docs/                       # Schéma de câblage et journal de tests
@@ -176,7 +176,7 @@ The Telegram bot and Node-RED dashboard allow remote monitoring and barrier cont
 ├── mosquitto/
 │   ├── mosquitto.conf          # Main Mosquitto configuration
 │   ├── parking.conf            # TLS configuration (port 8883), auth, and ACL
-│   └── aclfile                 # Least-privilege ACL rules
+│   └── acl                 # Least-privilege ACL rules
 ├── database/
 │   └── schema.sql              # SQLite schema (history and ts_queue buffer table)
 ├── docs/                       # Wiring diagram and test log
