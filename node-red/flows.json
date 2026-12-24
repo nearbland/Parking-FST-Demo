@@ -1,0 +1,1331 @@
+[
+    {
+        "id": "62b53b182a165314",
+        "type": "tab",
+        "label": "Parking FST",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1ada8c6971ceadc1",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "",
+        "topic": "fst/parking/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 400,
+        "wires": [
+            [
+                "653588f73a9c935f"
+            ]
+        ]
+    },
+    {
+        "id": "653588f73a9c935f",
+        "type": "debug",
+        "z": "62b53b182a165314",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "b1c0ae8934272520",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "Alarmes",
+        "topic": "fst/parking/alarmes",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 480,
+        "wires": [
+            [
+                "466d79b2f9cad0c4"
+            ]
+        ]
+    },
+    {
+        "id": "466d79b2f9cad0c4",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Alerte Telegram",
+        "func": "msg.payload = {\n    chatId: 0 /* YOUR_TELEGRAM_CHAT_ID */,\n    type: \"message\",\n    content: \"🚨Le parking est plein!\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 480,
+        "wires": [
+            [
+                "89e962e066b12068"
+            ]
+        ]
+    },
+    {
+        "id": "0fe9d8f6ff16f2e9",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "Places libres",
+        "topic": "fst/parking/libres",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 580,
+        "wires": [
+            [
+                "7b26dfa6d4d78623"
+            ]
+        ]
+    },
+    {
+        "id": "7b26dfa6d4d78623",
+        "type": "ui-gauge",
+        "z": "62b53b182a165314",
+        "name": "Places Libres",
+        "group": "c3f20d60655a6f57",
+        "order": 8,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Places Libres",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "Places",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "3",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "3",
+        "sizeThickness": "20",
+        "sizeGap": "8",
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 340,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b75fef3877bbb343",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "Luminosite",
+        "topic": "fst/parking/luminosite",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 660,
+        "wires": [
+            [
+                "5fa017d4eb454f57"
+            ]
+        ]
+    },
+    {
+        "id": "5fa017d4eb454f57",
+        "type": "ui-gauge",
+        "z": "62b53b182a165314",
+        "name": "Luminosite",
+        "group": "c3f20d60655a6f57",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Luminosite",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ff0000",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "15",
+                "color": "#ff8000",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#53b4fd",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "50",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": "20",
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 350,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "52805509b00fe7b0",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "Eclairage",
+        "topic": "fst/parking/eclairage/etat",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 740,
+        "wires": [
+            [
+                "3f91c2893f7487be"
+            ]
+        ]
+    },
+    {
+        "id": "3f91c2893f7487be",
+        "type": "ui-text",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "name": "Eclairage",
+        "label": "💡Etat Eclairage: ",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 340,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "888f3924a22f885f",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "ESP32 Etat",
+        "topic": "fst/parking/etat",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 820,
+        "wires": [
+            [
+                "901ecd11d08cf2da"
+            ]
+        ]
+    },
+    {
+        "id": "901ecd11d08cf2da",
+        "type": "ui-text",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "ESP32",
+        "label": "🛜ESP32: ",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 340,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "562b9d8a0d547ca6",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "",
+        "topic": "fst/parking/places/+/etat",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 660,
+        "y": 580,
+        "wires": [
+            [
+                "61a9ee312827dd8a"
+            ]
+        ]
+    },
+    {
+        "id": "61a9ee312827dd8a",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Places",
+        "func": "const N = 3;                                   // number of slots\nlet s = flow.get(\"slots\");\nif (!s || s.length !== N) s = Array(N).fill(\"libre\");\nlet n = parseInt(msg.topic.split(\"/\")[3]) - 1;\nif (n < 0 || n >= N) return null;              // ignore stale topics (old slots 5 to 8)\ns[n] = msg.payload;\nflow.set(\"slots\", s);\nmsg.payload = s.map(x => x === \"occupe\" ? \"🟥\" : \"🟩\").join(\" \");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 580,
+        "wires": [
+            [
+                "7c9667727502f4fa"
+            ]
+        ]
+    },
+    {
+        "id": "7c9667727502f4fa",
+        "type": "ui-text",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "order": 9,
+        "width": "3",
+        "height": "3",
+        "name": "Places",
+        "label": "🅿️ Places: ",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1090,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "bf238d506d974b5d",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "",
+        "topic": "fst/parking/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 630,
+        "y": 660,
+        "wires": [
+            [
+                "9acdfbfc1b2c83af"
+            ]
+        ]
+    },
+    {
+        "id": "9acdfbfc1b2c83af",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Preparer log",
+        "func": "if (msg.retain) return null;\n\n// Luminosity arrives every 5 s: keep only one per minute.\nif (msg.topic === \"fst/parking/luminosite\") {\n    const now = Date.now();\n    const last = context.get(\"lastLux\") || 0;\n    if (now - last < 60000) return null;\n    context.set(\"lastLux\", now);\n}\n\nmsg.params = {\n    $ts: Date.now(),\n    $topic: msg.topic,\n    $payload: String(msg.payload)\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 660,
+        "wires": [
+            [
+                "db753206eb2554ab"
+            ]
+        ]
+    },
+    {
+        "id": "db753206eb2554ab",
+        "type": "sqlite",
+        "z": "62b53b182a165314",
+        "mydb": "7287fe69556c36a5",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO events (ts, topic, payload) VALUES ($ts, $topic, $payload);",
+        "name": "Parking DB",
+        "x": 1090,
+        "y": 660,
+        "wires": [
+            [
+                "2e80cdb0b86cc85b"
+            ]
+        ]
+    },
+    {
+        "id": "2e80cdb0b86cc85b",
+        "type": "debug",
+        "z": "62b53b182a165314",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1280,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "279468db2d5a1880",
+        "type": "mqtt out",
+        "z": "62b53b182a165314",
+        "name": "Barrier commande",
+        "topic": "fst/parking/barriere/cmd",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "2cf8cdbf8a3d4557",
+        "x": 1050,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "8afab5cb28084c39",
+        "type": "ui-button",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "name": "Ouvrir",
+        "label": "Ouvrir",
+        "order": 14,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "ouvrir",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 610,
+        "y": 740,
+        "wires": [
+            [
+                "279468db2d5a1880"
+            ]
+        ]
+    },
+    {
+        "id": "64ff91589355159a",
+        "type": "ui-button",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "name": "Fermer",
+        "label": "Fermer",
+        "order": 13,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "fermer",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 620,
+        "y": 800,
+        "wires": [
+            [
+                "279468db2d5a1880"
+            ]
+        ]
+    },
+    {
+        "id": "8330e08117eb8f3a",
+        "type": "ui-button",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "name": "Auto",
+        "label": "Auto",
+        "order": 12,
+        "width": "1",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "auto",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 610,
+        "y": 860,
+        "wires": [
+            [
+                "279468db2d5a1880"
+            ]
+        ]
+    },
+    {
+        "id": "8c36ce0f3ba8b463",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "",
+        "topic": "fst/parking/barriere/etat",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 1000,
+        "wires": [
+            [
+                "ce63ce6fc9fba02f"
+            ]
+        ]
+    },
+    {
+        "id": "ce63ce6fc9fba02f",
+        "type": "ui-text",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "name": "Mode Barriere",
+        "label": "🚧 Mode Barriere:",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 380,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "89e962e066b12068",
+        "type": "telegram sender",
+        "z": "62b53b182a165314",
+        "name": "",
+        "bot": "38544767e0d962d4",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 650,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4408812a01c08375",
+        "type": "sqlite",
+        "z": "62b53b182a165314",
+        "mydb": "7287fe69556c36a5",
+        "sqlquery": "fixed",
+        "sql": "SELECT ts, payload\nFROM events\nWHERE topic = 'fst/parking/libres'\n  AND ts >= (CAST(strftime('%s','now') AS INTEGER) - 1800) * 1000\nORDER BY ts ASC;",
+        "name": "Plein dans X min",
+        "x": 1070,
+        "y": 740,
+        "wires": [
+            [
+                "4791d7fde954d72a"
+            ]
+        ]
+    },
+    {
+        "id": "4791d7fde954d72a",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Calcul Tendance",
+        "func": "const rows = msg.payload;\nif (!Array.isArray(rows) || rows.length === 0) {\n    msg.payload = \"Aucune donnée\";\n    return msg;\n}\n\nconst lastVal = Number(rows[rows.length - 1].payload);\nif (lastVal <= 0) {\n    msg.payload = \"Parking plein\";\n    return msg;\n}\nif (rows.length < 2) {\n    msg.payload = \"Données insuffisantes\";\n    return msg;\n}\n\n// Linear regression: x = minutes since first point, y = free slots\nconst t0 = rows[0].ts;\nlet n = 0, sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;\nfor (const r of rows) {\n    const x = (r.ts - t0) / 60000;\n    const y = Number(r.payload);\n    if (Number.isNaN(y)) continue;\n    n++;\n    sumX += x;\n    sumY += y;\n    sumXY += x * y;\n    sumXX += x * x;\n}\n\nconst denom = n * sumXX - sumX * sumX;\nif (n < 2 || denom === 0) {\n    msg.payload = \"Stable\";\n    return msg;\n}\n\nconst slope = (n * sumXY - sumX * sumY) / denom; // slots per minute\nif (slope >= -0.005) {\n    msg.payload = \"Stable / se libère\";\n    return msg;\n}\n\nconst mins = lastVal / (-slope);\nif (mins < 1) {\n    msg.payload = \"Plein dans < 1 min\";\n} else if (mins > 180) {\n    msg.payload = \"Plein dans > 3 h\";\n} else {\n    msg.payload = `Plein dans ~${Math.round(mins)} min`;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1310,
+        "y": 740,
+        "wires": [
+            [
+                "e1a51c59984838d7"
+            ]
+        ]
+    },
+    {
+        "id": "e1a51c59984838d7",
+        "type": "ui-text",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "name": "Tendance",
+        "label": "🕑Tendance: ",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1560,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "d5e0dda4420b4014",
+        "type": "sqlite",
+        "z": "62b53b182a165314",
+        "mydb": "7287fe69556c36a5",
+        "sqlquery": "fixed",
+        "sql": "SELECT ts, payload\nFROM events\nWHERE topic = 'fst/parking/eclairage/etat'\n  AND ts >= (CAST(strftime('%s','now') AS INTEGER) - 86400) * 1000\nORDER BY ts ASC;",
+        "name": "",
+        "x": 1080,
+        "y": 800,
+        "wires": [
+            [
+                "0aad3ec3d667cf33"
+            ]
+        ]
+    },
+    {
+        "id": "0aad3ec3d667cf33",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Calcul KPI Eclairage",
+        "func": "const POWER_W = 40; // Assumed total LED lighting power in Watts (adjust to match your fiche)\nconst rows = msg.payload;\nconst now = Date.now();\n\nif (!Array.isArray(rows) || rows.length === 0) {\n    msg.payload = \"0.0 min (0.0 Wh)\";\n    return msg;\n}\n\nlet onMs = 0;\nlet onStart = null;\n\nfor (const r of rows) {\n    const state = String(r.payload).trim().toLowerCase();\n    if (state === \"on\" && onStart === null) {\n        onStart = r.ts;\n    } else if (state === \"off\" && onStart !== null) {\n        onMs += Math.max(0, r.ts - onStart);\n        onStart = null;\n    }\n}\n\n// If still ON right now, count up to current time\nif (onStart !== null) {\n    onMs += Math.max(0, now - onStart);\n}\n\nconst minutes = onMs / 60000;\nconst wh = (onMs / 3600000) * POWER_W;\nmsg.payload = `${minutes.toFixed(1)} min (${wh.toFixed(2)} Wh)`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1340,
+        "y": 800,
+        "wires": [
+            [
+                "513ac750dc0a02a4"
+            ]
+        ]
+    },
+    {
+        "id": "513ac750dc0a02a4",
+        "type": "ui-text",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "order": 5,
+        "width": "3",
+        "height": "2",
+        "name": "Eclairage sur 24H: ",
+        "label": "📈 Eclairage sur 24H: ",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1610,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "316a96dab80a9e42",
+        "type": "ui-text",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "name": "Titre Eclairage",
+        "label": "ECLAIRAGE",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "Lucida Sans Unicode,Lucida Grande,sans-serif",
+        "fontSize": "24",
+        "color": "#ffff80",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1500,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "577698ab0817f41b",
+        "type": "ui-text",
+        "z": "62b53b182a165314",
+        "group": "c3f20d60655a6f57",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "Titres Places",
+        "label": "Places parking:",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": true,
+        "font": "Verdana,Verdana,Geneva,sans-serif",
+        "fontSize": "24",
+        "color": "#ffffff",
+        "wrapText": false,
+        "className": "",
+        "value": "",
+        "valueType": "msg",
+        "x": 1490,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "f0b913baf4b0f596",
+        "type": "inject",
+        "z": "62b53b182a165314",
+        "name": "CLK",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 830,
+        "y": 740,
+        "wires": [
+            [
+                "4408812a01c08375",
+                "d5e0dda4420b4014"
+            ]
+        ]
+    },
+    {
+        "id": "a22897bd732a2d02",
+        "type": "mqtt in",
+        "z": "62b53b182a165314",
+        "name": "",
+        "topic": "fst/parking/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "5d5fa541dac466c8",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 900,
+        "wires": [
+            [
+                "0969a57629a4714d"
+            ]
+        ]
+    },
+    {
+        "id": "0969a57629a4714d",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Track state",
+        "func": "let st = flow.get(\"tsState\") || {};\nif (msg.topic === \"fst/parking/libres\") st.libres = Number(msg.payload);\nelse if (msg.topic === \"fst/parking/luminosite\") st.lux = Number(msg.payload);\nelse if (msg.topic === \"fst/parking/eclairage/etat\") st.eclairage = (msg.payload === \"on\" ? 1 : 0);\nelse if (msg.topic === \"fst/parking/barriere/etat\") st.barriere = (msg.payload === \"ouverte\" ? 1 : 0);\nelse return null;\n\nflow.set(\"tsState\", st);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c5406883f633d7b1",
+        "type": "inject",
+        "z": "62b53b182a165314",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 990,
+        "y": 1020,
+        "wires": [
+            [
+                "df35bbcbed5a4e51"
+            ]
+        ]
+    },
+    {
+        "id": "df35bbcbed5a4e51",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Queue snapshot",
+        "func": "const st = flow.get(\"tsState\");\nif (!st || st.libres === undefined) return null;\n\nmsg.params = {\n    $created_at: new Date().toISOString(),\n    $libres: st.libres,\n    $lux: st.lux ?? null,\n    $eclairage: st.eclairage ?? null,\n    $barriere: st.barriere ?? null\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1200,
+        "y": 920,
+        "wires": [
+            [
+                "0c3eefd97807b663"
+            ]
+        ]
+    },
+    {
+        "id": "0c3eefd97807b663",
+        "type": "sqlite",
+        "z": "62b53b182a165314",
+        "mydb": "7287fe69556c36a5",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO ts_queue (created_at, libres, lux, eclairage, barriere)\nVALUES ($created_at, $libres, $lux, $eclairage, $barriere);",
+        "name": "",
+        "x": 1460,
+        "y": 920,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "da95eeaaac3955fa",
+        "type": "inject",
+        "z": "62b53b182a165314",
+        "name": "send/replay",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "20",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 1100,
+        "wires": [
+            [
+                "ac12a4342ee07a81"
+            ]
+        ]
+    },
+    {
+        "id": "ac12a4342ee07a81",
+        "type": "sqlite",
+        "z": "62b53b182a165314",
+        "mydb": "7287fe69556c36a5",
+        "sqlquery": "fixed",
+        "sql": "SELECT * FROM ts_queue ORDER BY id ASC LIMIT 1;",
+        "name": "",
+        "x": 380,
+        "y": 1100,
+        "wires": [
+            [
+                "2638dc7dab6aa882"
+            ]
+        ]
+    },
+    {
+        "id": "2638dc7dab6aa882",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Build ThingSpeak POST",
+        "func": "if (!Array.isArray(msg.payload) || msg.payload.length === 0) return null;\nconst row = msg.payload[0];\nconst API_KEY = \"YOUR_THINGSPEAK_WRITE_API_KEY\";\n\nmsg.queueId = row.id;\nmsg.method = \"POST\";\nmsg.url = \"https://api.thingspeak.com/update\";\nmsg.headers = { \"Content-Type\": \"application/x-www-form-urlencoded\" };\n\nconst params = new URLSearchParams();\nparams.set(\"api_key\", API_KEY);\nparams.set(\"created_at\", row.created_at);\nif (row.libres !== null) params.set(\"field1\", row.libres);\nif (row.lux !== null) params.set(\"field2\", row.lux);\nif (row.eclairage !== null) params.set(\"field3\", row.eclairage);\nif (row.barriere !== null) params.set(\"field4\", row.barriere);\n\nmsg.payload = params.toString();\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 1100,
+        "wires": [
+            [
+                "56e71cad4cf225a0"
+            ]
+        ]
+    },
+    {
+        "id": "56e71cad4cf225a0",
+        "type": "http request",
+        "z": "62b53b182a165314",
+        "name": "",
+        "method": "use",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 110,
+        "y": 1180,
+        "wires": [
+            [
+                "1b0d4ac395438536"
+            ]
+        ]
+    },
+    {
+        "id": "1b0d4ac395438536",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "Confirmer l'envoi",
+        "func": "// ThingSpeak returns the entry ID (> 0) on success, or \"0\" on failure/rate-limit\nif (msg.statusCode === 200 && Number(msg.payload) > 0) {\n    msg.params = { $id: msg.queueId };\n    return msg;\n}\nreturn null; // offline or failed: keep row in ts_queue to retry next cycle",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 1180,
+        "wires": [
+            [
+                "199b6668e58721ce"
+            ]
+        ]
+    },
+    {
+        "id": "199b6668e58721ce",
+        "type": "sqlite",
+        "z": "62b53b182a165314",
+        "mydb": "7287fe69556c36a5",
+        "sqlquery": "prepared",
+        "sql": "DELETE FROM ts_queue WHERE id = $id;",
+        "name": "",
+        "x": 660,
+        "y": 1180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5355bbd606505af5",
+        "type": "telegram receiver",
+        "z": "62b53b182a165314",
+        "name": "",
+        "bot": "38544767e0d962d4",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 130,
+        "y": 1260,
+        "wires": [
+            [
+                "cadc4f9ef0116104"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "cadc4f9ef0116104",
+        "type": "function",
+        "z": "62b53b182a165314",
+        "name": "CMD BARRIERE ",
+        "func": "const ADMIN_CHAT_ID = 0 /* YOUR_TELEGRAM_CHAT_ID */;\n\n// Ignore unauthorized chats or non-text updates\nif (!msg.payload || msg.payload.chatId !== ADMIN_CHAT_ID || msg.payload.type !== \"message\") {\n    return [null, null];\n}\n\n// Strip leading \"/\" so both \"etat\" and \"/etat\" (or \"/ouvrir\") work\nconst cmd = String(msg.payload.content || \"\").trim().toLowerCase().replace(/^\\//, \"\");\n\n// 1. Handle status request: \"etat\" or \"/etat\"\nif (cmd === \"etat\") {\n    const st = flow.get(\"tsState\") || {};\n    const slots = flow.get(\"slots\") || [];\n\n    const libres = st.libres !== undefined ? `${st.libres}/3` : \"N/A\";\n    const placesVisuel = slots.length\n        ? slots.map((s, i) => `P${i + 1}:${s === \"occupe\" ? \"🟥\" : \"🟩\"}`).join(\" \")\n        : \"N/A\";\n    const lux = st.lux !== undefined ? `${st.lux}%` : \"N/A\";\n    const eclairage = st.eclairage === 1 ? \"ON 💡\" : (st.eclairage === 0 ? \"OFF\" : \"N/A\");\n    const barriere = st.barriere === 1 ? \"OUVERTE 🟢\" : (st.barriere === 0 ? \"FERMÉE 🔴\" : \"N/A\");\n\n    const statusReply = {\n        payload: {\n            chatId: ADMIN_CHAT_ID,\n            type: \"message\",\n            content:\n                `📊 *État du Parking FST*\\n` +\n                `🅿️ Places libres : *${libres}*\\n` +\n                `📍 Détail : ${placesVisuel}\\n` +\n                `🚧 Barrière : *${barriere}*\\n` +\n                `☀️ Luminosité : *${lux}*\\n` +\n                `💡 Éclairage : *${eclairage}*`,\n            options: { parse_mode: \"Markdown\" }\n        }\n    };\n    return [null, statusReply]; // Output 2 only (Telegram), nothing to MQTT\n}\n\n// 2. Handle barrier commands: \"ouvrir\", \"fermer\", \"auto\" (with or without \"/\")\nconst validCmds = [\"ouvrir\", \"fermer\", \"auto\"];\nif (!validCmds.includes(cmd)) {\n    return [null, null];\n}\n\nconst mqttMsg = { payload: cmd };\nconst replyMsg = {\n    payload: {\n        chatId: ADMIN_CHAT_ID,\n        type: \"message\",\n        content: `🚧 Commande barrière envoyée : ${cmd.toUpperCase()}`\n    }\n};\n\nreturn [mqttMsg, replyMsg];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 1260,
+        "wires": [
+            [
+                "279468db2d5a1880"
+            ],
+            [
+                "89e962e066b12068"
+            ]
+        ]
+    },
+    {
+        "id": "5d5fa541dac466c8",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "c3f20d60655a6f57",
+        "type": "ui-group",
+        "name": "Parking FST",
+        "page": "220c69dfa46aabdb",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "7287fe69556c36a5",
+        "type": "sqlitedb",
+        "db": "/home/ous/parking.db",
+        "mode": "RW"
+    },
+    {
+        "id": "2cf8cdbf8a3d4557",
+        "type": "mqtt-broker",
+        "name": "Broker Admin",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "38544767e0d962d4",
+        "type": "telegram bot",
+        "botname": "parking-bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "220c69dfa46aabdb",
+        "type": "ui-page",
+        "name": "Parking FST",
+        "ui": "37088fef581493df",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "5e7e591b4ae9cdfe",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "37088fef581493df",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "5e7e591b4ae9cdfe",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#18191b",
+            "primary": "#0d74ce",
+            "bgPage": "#111113",
+            "groupBg": "#212225",
+            "groupOutline": "#363a3f"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "ad8de7062af8e3f6",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0",
+            "node-red-node-sqlite": "2.0.1",
+            "node-red-contrib-telegrambot": "19.0.5"
+        }
+    }
+]

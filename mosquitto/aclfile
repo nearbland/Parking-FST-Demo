@@ -1,0 +1,16 @@
+user esp32
+topic write fst/parking/places/+/etat
+topic write fst/parking/libres
+topic write fst/parking/luminosite
+topic write fst/parking/eclairage/etat
+topic write fst/parking/alarmes
+topic write fst/parking/etat
+topic write fst/parking/barriere/etat
+topic write fst/parking/barriere/mode
+topic read fst/parking/barriere/cmd
+
+user dashboard
+topic read fst/parking/#
+
+user admin
+topic readwrite fst/parking/#

@@ -1,0 +1,48 @@
+# Secrets & credentials
+firmware/secrets.h
+**/secrets.h
+.env
+.env.*
+*.env
+
+# TLS / SSL certificates & private keys
+*.key
+*.crt
+*.pem
+*.csr
+*.srl
+*.pfx
+*.p12
+mosquitto/certs/
+certs/
+
+# Mosquitto passwords & runtime data
+mosquitto/passwd
+passwd
+*.log
+mosquitto.db
+
+# Node-RED credentials & runtime state
+node-red/flows_cred.json
+*_cred.json
+.config.*.json
+.node-red/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Arduino / PlatformIO / Build artifacts
+build/
+.pio/
+.vscode/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
